@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ad Budget Calculator — OBX Deals</title>
-  <meta name="description" content="Work out how much an Outer Banks owner can spend on advertising to fill a soft week at full rate — before a price cut would have cost them less.">
+  <meta name="description" content="VRBO raised its fees. Your manager covers it by raising the guest price — and when that price has to be cut, the cut lands on you and your manager both. See how much advertising could save instead.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://obx.deals/calculator/">
   <meta property="og:title" content="What's your advertising worth? — OBX Deals">
-  <meta property="og:description" content="Before your manager cuts your rate to fill a soft week, see how much you could spend on advertising instead and still come out ahead.">
+  <meta property="og:description" content="When the inflated price gets cut, it lands on both the owner and the manager. See what advertising to hold your rate is worth.">
   <meta property="og:image" content="https://obx.deals/images/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What's your advertising worth? — OBX Deals">
-  <meta name="twitter:description" content="The ad-budget math for Outer Banks owners: spend to hold your rate, or lose the net to a discount.">
+  <meta name="twitter:description" content="The ad-budget math for Outer Banks owners, after VRBO's fee hike.">
   <meta name="twitter:image" content="https://obx.deals/images/hero.png">
   <link rel="canonical" href="https://obx.deals/calculator/">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,10 +27,9 @@
       --nav-text: #b8d0cc;
       --nav-active: #ffffff;
       --nav-gold: #E8B84B;
-      --good: #0B7A75;
-      --loss: #b0592a;
-      --loss-bg: #fbeee3;
-      --good-bg: #e6f3f1;
+      --owner: #0B7A75;      --owner-bg: #e3f1ef;
+      --pm: #6b8294;         --pm-bg: #eceff3;
+      --loss: #b0592a;       --loss-bg: #fbeee3;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -60,11 +59,26 @@
 
     main { max-width: 720px; margin: 0 auto; padding: 2.6rem 1.5rem 5rem; }
     h1 { font-size: 2.2rem; letter-spacing: -0.01em; margin: 0 0 0.4rem; }
-    .lede { color: var(--muted); font-size: 1.08rem; margin: 0 0 2rem; max-width: 58ch; }
+    .lede { color: var(--muted); font-size: 1.08rem; margin: 0 0 2rem; max-width: 60ch; }
     p { margin: 0 0 1rem; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+    .sec-label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+    h2.sec { font-size: 1.35rem; margin: 0 0 0.8rem; letter-spacing: -0.01em; }
+    code { background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05rem 0.35rem; font-size: 0.85em; }
+
+    /* channel fee section */
+    .chan { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 1.5rem 1.6rem; margin-bottom: 2.4rem; }
+    .feejump { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin: 0.4rem 0 1rem; }
+    .feejump .was { font-weight: 700; font-size: 1.3rem; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+    .feejump .arrow { color: var(--loss); font-weight: 800; font-size: 1.2rem; }
+    .feejump .now { font-weight: 800; font-size: 2rem; color: var(--loss); letter-spacing: -0.01em; }
+    .feejump .cap { color: var(--muted); font-size: 0.9rem; flex: 1; min-width: 180px; }
+    .feejump .cap b { color: var(--ink); }
+    .chan .cover { background: var(--loss-bg); border-radius: 8px; padding: 0.9rem 1.1rem; font-size: 0.95rem; }
+    .chan .cover b { font-weight: 700; }
+    .chan .note { color: var(--muted); font-size: 0.86rem; margin: 0.9rem 0 0; }
 
     /* calculator */
     .calc { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 1.6rem 1.75rem; }
@@ -75,26 +89,52 @@
     .field .val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); font-size: 1.05rem; white-space: nowrap; }
     .field .hint { color: var(--muted); font-size: 0.82rem; margin: 0.15rem 0 0.55rem; }
     input[type="range"] { width: 100%; accent-color: var(--accent); height: 1.4rem; }
+    .rate-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .rate-input { display: flex; align-items: center; gap: 0.4rem; }
     .rate-input .dollar { color: var(--muted); font-weight: 700; }
-    .rate-input input[type="number"] { width: 8rem; font-size: 1.05rem; font-weight: 700; padding: 0.45rem 0.55rem; border: 1px solid var(--rule); border-radius: 6px; font-family: inherit; color: var(--ink); -moz-appearance: textfield; }
+    .rate-input input[type="number"] { width: 7.5rem; font-size: 1.05rem; font-weight: 700; padding: 0.45rem 0.55rem; border: 1px solid var(--rule); border-radius: 6px; font-family: inherit; color: var(--ink); -moz-appearance: textfield; }
     .rate-input input[type="number"]::-webkit-outer-spin-button,
     .rate-input input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .basis { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+    .basis button { border: 0; background: #fff; color: var(--muted); font-family: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.7rem; cursor: pointer; }
+    .basis button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
+    /* split-bar diagram */
+    .diagram { margin-top: 1.75rem; }
+    .diag-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .diag-head .t { font-weight: 700; font-size: 0.98rem; }
+    .diag-head .r { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .splitbar { display: flex; height: 48px; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); background: var(--bg); }
+    .seg { display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; transition: width 0.18s ease; min-width: 0; }
+    .seg.owner-kept { background: var(--owner); }
+    .seg.pm-kept { background: var(--pm); }
+    .seg.owner-loss { background: repeating-linear-gradient(45deg, var(--loss), var(--loss) 5px, #c56b3c 5px, #c56b3c 10px); color: #fff; }
+    .seg.pm-loss { background: repeating-linear-gradient(45deg, #8a7a6a, #8a7a6a 5px, #9d8c7a 5px, #9d8c7a 10px); }
+    .cut-bracket { margin-top: 0.3rem; font-size: 0.78rem; color: var(--loss); font-weight: 600; display: flex; }
+    .cut-bracket .spacer { flex: 0 0 auto; }
+    .cut-bracket .mark { flex: 0 0 auto; border-top: 2px solid var(--loss); padding-top: 0.2rem; text-align: center; min-width: 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.9rem; font-size: 0.82rem; color: var(--muted); }
+    .legend .k { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .legend .sw { width: 13px; height: 13px; border-radius: 3px; flex: none; }
+    .legend .sw.owner { background: var(--owner); }
+    .legend .sw.pm { background: var(--pm); }
+    .legend .sw.loss { background: repeating-linear-gradient(45deg, var(--loss), var(--loss) 3px, #c56b3c 3px, #c56b3c 6px); }
+
+    /* result */
     .result { margin: 1.75rem 0 0; background: var(--nav-bg); border-radius: 10px; padding: 1.75rem 1.5rem; text-align: center; color: #fff; }
     .result .kicker { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nav-text); font-weight: 600; margin-bottom: 0.5rem; }
     .result .big { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--nav-gold); }
-    .result .sub { color: #dce7e4; font-size: 0.98rem; margin: 0.6rem auto 0; max-width: 46ch; }
+    .result .sub { color: #dce7e4; font-size: 0.98rem; margin: 0.6rem auto 0; max-width: 48ch; }
     .result .sub b { color: #fff; }
 
     .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.1rem; }
     @media (max-width: 520px) { .compare { grid-template-columns: 1fr; } }
-    .ccard { border: 1px solid var(--rule); border-radius: 9px; padding: 1.05rem 1.15rem; background: #fff; }
-    .ccard .h { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
+    .ccard { border: 1px solid var(--rule); border-radius: 9px; padding: 1.05rem 1.15rem; }
+    .ccard .h { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.4rem; }
     .ccard .h .d { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-    .ccard.discount { background: var(--loss-bg); } .ccard.discount .h { color: var(--loss); } .ccard.discount .h .d { background: var(--loss); }
-    .ccard.advertise { background: var(--good-bg); } .ccard.advertise .h { color: var(--good); } .ccard.advertise .h .d { background: var(--good); }
-    .ccard .num { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .ccard.owner { background: var(--owner-bg); } .ccard.owner .h { color: var(--owner); } .ccard.owner .h .d { background: var(--owner); }
+    .ccard.pm { background: var(--pm-bg); } .ccard.pm .h { color: var(--pm); } .ccard.pm .h .d { background: var(--pm); }
+    .ccard .num { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--loss); }
     .ccard .cap { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
 
     .insight { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 0.95rem 1.15rem; margin-top: 1.1rem; font-size: 0.92rem; }
@@ -104,7 +144,6 @@
     .explain h2 { font-size: 1.2rem; margin: 0 0 0.9rem; }
     .explain p { font-size: 0.95rem; }
     .explain p:last-child { margin-bottom: 0; }
-    code { background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05rem 0.35rem; font-size: 0.85em; }
 
     .cta { text-align: center; padding: 2rem 1.5rem; margin-top: 2.5rem; background: var(--nav-bg); border-radius: 10px; }
     .cta p { color: var(--nav-text); margin: 0 0 1.1rem; font-size: 0.98rem; }
@@ -144,22 +183,49 @@
   <main>
     <h1>What's your advertising worth?</h1>
     <p class="lede">
-      When a week is slow, a manager's only lever is price &mdash; cut the rate until
-      something books. But that cut comes out of <em>your</em> net. So here's the question
-      worth asking first: how much could you spend on advertising to fill the week at your
-      full rate, before you've given up more than the discount would have cost you?
+      VRBO raised its fees. Your manager says it won't touch your bottom line &mdash; they'll
+      just raise the guest-facing price to cover it. But a higher price has to find a booking.
+      When it doesn't, the rate gets cut &mdash; and that cut lands on <em>both</em> you and your
+      manager. So here's the question worth asking first: how much could you spend on advertising
+      to fill the week at full rate instead?
     </p>
 
+    <section class="chan">
+      <p class="sec-label">The trigger</p>
+      <h2 class="sec">VRBO doubled its fee</h2>
+      <div class="feejump">
+        <span class="was">~5%</span>
+        <span class="arrow">&rarr;</span>
+        <span class="now">~12%</span>
+        <span class="cap">VRBO's host commission, <b>roughly doubled on Oct 29, 2026</b>. Your manager covers it the only way a channel fee can be covered &mdash; by raising the price the guest sees.</span>
+      </div>
+      <div class="cover">
+        To cover VRBO's 12%, your <span id="chanRate">$3,500</span> week gets shown to guests at about
+        <b id="chanGuest">$3,980</b> &mdash; roughly <b>+14%</b>. Some managers go much further:
+        Outer Banks Blue's 2026 addendum marks the guest price up <b>40%</b>.
+      </div>
+      <p class="note">
+        It isn't the price that's the problem &mdash; it's the eyeballs. That inflated price is
+        priced out of the guests who were ready at your real rate, so it sits. And when a week
+        sits, a manager has one lever: cut it.
+      </p>
+    </section>
+
+    <p class="sec-label">Your numbers</p>
+    <h2 class="sec">What a cut actually costs</h2>
     <div class="calc">
       <div class="field">
-        <div class="field-top">
-          <label for="rate">Your weekly rate</label>
-        </div>
-        <p class="hint">The advertised gross rate for the week, before your manager's commission.</p>
-        <div class="rate-input">
-          <span class="dollar">$</span>
-          <input type="number" id="rate" value="3500" min="500" max="30000" step="50" inputmode="numeric">
-          <span style="color:var(--muted);font-size:0.9rem">/ week</span>
+        <div class="field-top"><label for="rate">Your rate</label></div>
+        <p class="hint">The advertised rate before your manager's commission. Nightly or weekly &mdash; whichever your PM cuts.</p>
+        <div class="rate-row">
+          <div class="rate-input">
+            <span class="dollar">$</span>
+            <input type="number" id="rate" value="3500" min="100" max="30000" step="50" inputmode="numeric">
+          </div>
+          <div class="basis" role="group" aria-label="Rate basis">
+            <button type="button" id="basisWeek" aria-pressed="true">per week</button>
+            <button type="button" id="basisNight" aria-pressed="false">per night</button>
+          </div>
         </div>
       </div>
 
@@ -174,11 +240,33 @@
 
       <div class="field">
         <div class="field-top">
-          <label for="disc">Discount you'd take to fill a soft week</label>
+          <label for="disc">Discount to fill a soft week</label>
           <span class="val" id="discVal">15%</span>
         </div>
-        <p class="hint">How far the rate typically gets cut when a week isn't booking.</p>
+        <p class="hint">How far the rate gets cut when the inflated price won't book.</p>
         <input type="range" id="disc" min="0" max="40" value="15" step="1">
+      </div>
+
+      <div class="diagram">
+        <div class="diag-head">
+          <span class="t">Where your <span id="basisWord">weekly</span> rate goes</span>
+          <span class="r" id="diagRate">$3,500 rate</span>
+        </div>
+        <div class="splitbar" id="splitbar" role="img" aria-label="The rate split between owner and manager, with the discount cutting into both.">
+          <div class="seg owner-kept" id="segOwnerKept" style="width:74.8%">You keep</div>
+          <div class="seg pm-kept" id="segPmKept" style="width:10.2%">PM</div>
+          <div class="seg owner-loss" id="segOwnerLoss" style="width:13.2%"></div>
+          <div class="seg pm-loss" id="segPmLoss" style="width:1.8%"></div>
+        </div>
+        <div class="cut-bracket" id="cutBracket">
+          <span class="spacer" style="flex-basis:85%"></span>
+          <span class="mark" style="flex-basis:15%">the cut &mdash; from both of you</span>
+        </div>
+        <div class="legend">
+          <span class="k"><span class="sw owner"></span>Owner's net</span>
+          <span class="k"><span class="sw pm"></span>Manager's commission</span>
+          <span class="k"><span class="sw loss"></span>Lost to the discount</span>
+        </div>
       </div>
     </div>
 
@@ -186,48 +274,50 @@
       <div class="kicker">Your weekly advertising ceiling</div>
       <div class="big" id="ceiling">$462</div>
       <p class="sub" id="ceilingSub">
-        Spend up to <b>this</b> on advertising to fill the week at your full rate and still
-        come out ahead of taking a <b>15%</b> discount.
+        Spend up to <b>this</b> on advertising to fill the week at your full rate and still come
+        out ahead of taking a <b>15%</b> discount. Your manager has their own ceiling on top &mdash;
+        they lose too.
       </p>
     </div>
 
     <div class="compare">
-      <div class="ccard discount">
-        <div class="h"><span class="d"></span>Cut the rate</div>
-        <div class="num" id="discNet">$2,618</div>
-        <div class="cap" id="discCap">Your net after a 15% discount &mdash; down $462.</div>
+      <div class="ccard owner">
+        <div class="h"><span class="d"></span>You lose</div>
+        <div class="num" id="ownerLoss">&minus;$462</div>
+        <div class="cap" id="ownerLossCap">The discount comes off your net &mdash; your share of every dollar cut.</div>
       </div>
-      <div class="ccard advertise">
-        <div class="h"><span class="d"></span>Hold the rate, advertise</div>
-        <div class="num" id="advNet">$3,080</div>
-        <div class="cap" id="advCap">Your full net. Any ad spend under the ceiling leaves you ahead.</div>
+      <div class="ccard pm">
+        <div class="h"><span class="d"></span>Your manager loses</div>
+        <div class="num" id="pmLoss">&minus;$63</div>
+        <div class="cap" id="pmLossCap">Commission on the amount shaved &mdash; the cut isn't free for them either.</div>
       </div>
     </div>
 
     <div class="insight" id="insight">
-      Of every <b>$1</b> knocked off your rate, you keep only the owner's share &mdash;
-      you absorb about <b>88&cent;</b> of it. The discount is yours; the manager gives up
-      just their commission on it.
+      A rate cut isn't free for anyone. Of every <b>$1</b> knocked off, you absorb about
+      <b>88&cent;</b> and your manager loses <b>12&cent;</b> in commission. You both do better
+      filling the week at full rate &mdash; which is exactly what advertising buys.
     </div>
 
     <div class="explain">
       <h2>How this is figured</h2>
       <p>
-        Your net is <code>rate &times; (1 &minus; commission)</code>. A discount is taken off the
-        rate, so it lands on your side of that split &mdash; the manager only forgoes commission on
-        the amount shaved. The net you'd lose to the discount is exactly what an equal spend on
-        advertising is worth: if advertising fills the week at full rate, you break even at that
-        number and win below it.
+        Your net is <code>rate &times; (1 &minus; commission)</code>; the manager's commission is the
+        rest. A discount is taken off the rate before that split, so it shrinks <em>both</em> slices
+        at once: you lose your share of the cut, and the manager loses their commission on it. The net
+        you'd lose is what an equal spend on advertising is worth &mdash; if advertising fills the week
+        at full rate, you break even there and win below it.
       </p>
       <p>
-        It isn't the price that was the problem &mdash; it's the eyeballs. A discount wins a
-        bargain-hunter who was never in your price range; advertising reaches the guest who was
-        always ready to pay your rate. This tells you what that reach is worth to you per week.
+        The channel fee itself is paid by the guest, through the higher price. The damage to you comes
+        later &mdash; when that higher price doesn't convert and the rate is cut to rescue the week.
+        Advertising reaches the guest who was always ready to pay your real rate, so the cut never has
+        to happen.
       </p>
       <p style="color:var(--muted);font-size:0.86rem;">
-        A planning estimate on your own numbers, before taxes and pass-through costs. It assumes
-        the advertising actually fills the week at full rate &mdash; no channel or ad spend
-        guarantees a booking.
+        A planning estimate on your own numbers, before taxes and pass-through costs. VRBO's commission
+        change (~5% &rarr; ~12%) took effect Oct 29, 2026. It assumes advertising actually fills the week
+        at full rate &mdash; no channel or ad spend guarantees a booking.
       </p>
     </div>
 
@@ -267,21 +357,35 @@
     var rateEl = document.getElementById('rate');
     var commEl = document.getElementById('comm');
     var discEl = document.getElementById('disc');
+    var basisWeek = document.getElementById('basisWeek');
+    var basisNight = document.getElementById('basisNight');
 
     var commVal = document.getElementById('commVal');
     var discVal = document.getElementById('discVal');
+    var chanRate = document.getElementById('chanRate');
+    var chanGuest = document.getElementById('chanGuest');
+    var diagRate = document.getElementById('diagRate');
+    var basisWord = document.getElementById('basisWord');
+    var segOwnerKept = document.getElementById('segOwnerKept');
+    var segPmKept = document.getElementById('segPmKept');
+    var segOwnerLoss = document.getElementById('segOwnerLoss');
+    var segPmLoss = document.getElementById('segPmLoss');
+    var cutBracket = document.getElementById('cutBracket');
     var ceiling = document.getElementById('ceiling');
     var ceilingSub = document.getElementById('ceilingSub');
-    var discNet = document.getElementById('discNet');
-    var discCap = document.getElementById('discCap');
-    var advNet = document.getElementById('advNet');
+    var ownerLoss = document.getElementById('ownerLoss');
+    var ownerLossCap = document.getElementById('ownerLossCap');
+    var pmLoss = document.getElementById('pmLoss');
     var insight = document.getElementById('insight');
+
+    var basis = 'week';   // 'week' | 'night'
 
     function num(el, min, max){
       var v = parseFloat(el.value);
       if (isNaN(v)) v = min;
       return Math.max(min, Math.min(max, v));
     }
+    function pct(x){ return (x * 100).toFixed(1) + '%'; }
 
     function render(){
       var rate = num(rateEl, 0, 30000);
@@ -289,32 +393,67 @@
       var disc = num(discEl, 0, 40) / 100;
 
       var fullNet = rate * (1 - comm);
-      var discountedNet = rate * (1 - disc) * (1 - comm);
-      var netLost = fullNet - discountedNet;      // = fullNet * disc
-      var keepPerDollar = (1 - comm);             // owner's share of each rate dollar
+      var ownerLossV = rate * disc * (1 - comm);
+      var pmLossV = rate * disc * comm;
+      var ownerShareCents = Math.round((1 - comm) * 100);
+      var pmShareCents = Math.round(comm * 100);
+      var guestPrice = comm < 1 ? rate / (1 - 0.12) : rate;  // grossed up to cover VRBO 12%
+
+      var unit = basis === 'week' ? 'week' : 'night';
 
       commVal.textContent = Math.round(comm * 100) + '%';
       discVal.textContent = Math.round(disc * 100) + '%';
 
-      ceiling.textContent = usd0.format(netLost);
-      ceilingSub.innerHTML = 'Spend up to <b>this</b> on advertising to fill the week at your '
-        + 'full rate and still come out ahead of taking a <b>' + Math.round(disc*100)
-        + '%</b> discount.';
+      chanRate.textContent = usd0.format(rate);
+      chanGuest.textContent = usd0.format(guestPrice);
 
-      discNet.textContent = usd0.format(discountedNet);
-      discCap.innerHTML = 'Your net after a ' + Math.round(disc*100) + '% discount &mdash; down '
-        + usd0.format(netLost) + '.';
-      advNet.textContent = usd0.format(fullNet);
+      // diagram
+      basisWord.textContent = basis === 'week' ? 'weekly' : 'nightly';
+      diagRate.textContent = usd0.format(rate) + ' rate';
+      var oKept = (1 - disc) * (1 - comm);
+      var pKept = (1 - disc) * comm;
+      var oLost = disc * (1 - comm);
+      var pLost = disc * comm;
+      segOwnerKept.style.width = pct(oKept);
+      segPmKept.style.width = pct(pKept);
+      segOwnerLoss.style.width = pct(oLost);
+      segPmLoss.style.width = pct(pLost);
+      segOwnerKept.textContent = oKept > 0.14 ? 'You keep' : '';
+      segPmKept.textContent = pKept > 0.07 ? 'PM' : '';
+      // bracket spans the cut region on the right
+      var keepPct = (1 - disc) * 100;
+      var cutPct = disc * 100;
+      cutBracket.firstElementChild.style.flexBasis = keepPct + '%';
+      cutBracket.lastElementChild.style.flexBasis = cutPct + '%';
+      cutBracket.style.visibility = disc > 0 ? 'visible' : 'hidden';
 
-      insight.innerHTML = 'Of every <b>$1</b> knocked off your rate, you keep only the owner’s '
-        + 'share — you absorb about <b>' + Math.round(keepPerDollar * 100) + '¢</b> of it. '
-        + 'The discount is yours; the manager gives up just their commission on it.';
+      ceiling.textContent = usd0.format(ownerLossV);
+      ceilingSub.innerHTML = 'Spend up to <b>this</b> on advertising to fill the ' + unit
+        + ' at your full rate and still come out ahead of taking a <b>' + Math.round(disc*100)
+        + '%</b> discount. Your manager has their own ceiling on top &mdash; they lose too.';
+
+      ownerLoss.textContent = '−' + usd0.format(ownerLossV);
+      ownerLossCap.innerHTML = 'Your ' + ownerShareCents + '&cent; share of every dollar cut &mdash; it comes straight off your net.';
+      pmLoss.textContent = '−' + usd0.format(pmLossV);
+
+      insight.innerHTML = 'A rate cut isn’t free for anyone. Of every <b>$1</b> knocked off, you absorb about '
+        + '<b>' + ownerShareCents + '&cent;</b> and your manager loses <b>' + pmShareCents + '&cent;</b> in commission. '
+        + 'You both do better filling the ' + unit + ' at full rate — which is exactly what advertising buys.';
 
       if (disc === 0) {
-        ceilingSub.innerHTML = 'At a 0% discount there’s no net to protect here — set the '
-          + 'discount slider to what a soft week would really cost you.';
+        ceilingSub.innerHTML = 'At a 0% discount there’s no net to protect here — set the discount '
+          + 'slider to what a soft ' + unit + ' would really cost you.';
       }
     }
+
+    function setBasis(b){
+      basis = b;
+      basisWeek.setAttribute('aria-pressed', b === 'week' ? 'true' : 'false');
+      basisNight.setAttribute('aria-pressed', b === 'night' ? 'true' : 'false');
+      render();
+    }
+    basisWeek.addEventListener('click', function(){ setBasis('week'); });
+    basisNight.addEventListener('click', function(){ setBasis('night'); });
 
     [rateEl, commEl, discEl].forEach(function(el){
       el.addEventListener('input', render);
