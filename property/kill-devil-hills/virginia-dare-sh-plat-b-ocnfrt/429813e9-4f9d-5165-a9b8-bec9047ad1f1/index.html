@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Roaring 20&#x27;s - Historic Oceanfront, Pets OK — OBX Deals</title>
-<meta name="description" content="The Roaring 20&#x27;s - Historic Oceanfront, Pets OK in Kill Devil Hills, Outer Banks — stable property profile, current listing, and rental history across property managers.">
-<meta name="robots" content="noindex, follow">
+<meta name="description" content="The Roaring 20&#x27;s - Historic Oceanfront, Pets OK in Kitty Hawk, Outer Banks — stable property profile, current listing, and rental history across property managers.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://obx.deals/property/kill-devil-hills/virginia-dare-sh-plat-b-ocnfrt/429813e9-4f9d-5165-a9b8-bec9047ad1f1/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Roaring 20&#x27;s - Historic Oceanfront, Pets OK — OBX Deals">
-<meta property="og:description" content="Kill Devil Hills · 5BR">
+<meta property="og:description" content="Kitty Hawk · 5BR">
 <meta property="og:url" content="https://obx.deals/property/kill-devil-hills/virginia-dare-sh-plat-b-ocnfrt/429813e9-4f9d-5165-a9b8-bec9047ad1f1/">
-<meta property="og:image" content="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1644245707024682980/original/01daf355-4004-4bf5-8cb6-223edda4065d.jpeg">
+<meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1644245707024682980/original/eeaf30a2-dc65-4cf0-9740-49f1a69f5989.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Roaring 20&#x27;s - Historic Oceanfront, Pets OK — OBX Deals">
-<meta name="twitter:image" content="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1644245707024682980/original/01daf355-4004-4bf5-8cb6-223edda4065d.jpeg">
+<meta name="twitter:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1644245707024682980/original/eeaf30a2-dc65-4cf0-9740-49f1a69f5989.jpeg">
 <link rel="icon" href="https://obx.deals/favicon.ico">
 <style>
     :root {
@@ -54,6 +54,13 @@
     .review-breakdown-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
     .review-breakdown-bar { flex: 1; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
     .review-breakdown-bar div { height: 100%; background: var(--accent); }
+    .review-trajectory { margin-bottom: 1.1rem; }
+    .review-trajectory-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.35rem; }
+    .review-trajectory-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
+    .review-trajectory-row span:first-child { width: 3rem; flex-shrink: 0; }
+    .review-trajectory-row span:last-child { width: 2.4rem; flex-shrink: 0; text-align: right; }
+    .review-tenancy-block { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); }
+    .review-tenancy-block .review-bubble:first-of-type { border-top: none; margin-top: 0.7rem; padding-top: 0; }
     .review-bubble { border-top: 1px solid var(--rule); padding-top: 0.9rem; margin-top: 0.9rem; }
     .review-bubble:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
     .review-header { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
@@ -77,8 +84,8 @@
 <div class="wrap">
   <nav class="breadcrumb"><a href="https://obx.deals/">OBX Deals</a> &middot; Property</nav>
   <h1>The Roaring 20&#x27;s - Historic Oceanfront, Pets OK</h1>
-  <p class="sub">Kill Devil Hills</p>
-  <img class="hero-img" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1644245707024682980/original/01daf355-4004-4bf5-8cb6-223edda4065d.jpeg" alt="The Roaring 20&#x27;s - Historic Oceanfront, Pets OK">
+  <p class="sub">Kitty Hawk</p>
+  <img class="hero-img" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1644245707024682980/original/eeaf30a2-dc65-4cf0-9740-49f1a69f5989.jpeg" alt="The Roaring 20&#x27;s - Historic Oceanfront, Pets OK">
   <div class="stats"><div class="stat"><div class="num">5</div><div class="lbl">Bedrooms</div></div></div>
   
   
@@ -118,6 +125,8 @@
       if (navigator.doNotTrack === '1') return;
       var pid = el.getAttribute('data-property') || '';
       navigator.sendBeacon('https://track.obx.deals/c', JSON.stringify({
+        event_type: 'click', url: el.href || el.getAttribute('href') || '',
+        page_path: location.pathname,
         property_id: pid, page: el.getAttribute('data-track-page') || 'canonical',
         visitor_id: vid, referrer: document.referrer || ''
       }));
