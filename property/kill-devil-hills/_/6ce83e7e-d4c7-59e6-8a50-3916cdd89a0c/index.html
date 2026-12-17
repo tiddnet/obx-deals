@@ -3,21 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Listing!
- Sound Views &amp; Central Location! — OBX Deals</title>
-<meta name="description" content="New Listing!
- Sound Views &amp; Central Location! in Kill Devil Hills, Outer Banks — stable property profile, current listing, and rental history across property managers.">
-<meta name="robots" content="noindex, follow">
+<title>Sound Views &amp; Central Location! — OBX Deals</title>
+<meta name="description" content="Sound Views &amp; Central Location! in Manteo, Outer Banks — stable property profile, current listing, and rental history across property managers.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://obx.deals/property/kill-devil-hills/_/6ce83e7e-d4c7-59e6-8a50-3916cdd89a0c/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="New Listing!
- Sound Views &amp; Central Location! — OBX Deals">
-<meta property="og:description" content="Kill Devil Hills · 3BR">
+<meta property="og:title" content="Sound Views &amp; Central Location! — OBX Deals">
+<meta property="og:description" content="Manteo · 3BR">
 <meta property="og:url" content="https://obx.deals/property/kill-devil-hills/_/6ce83e7e-d4c7-59e6-8a50-3916cdd89a0c/">
 <meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTMyMzkyNTc2MjIwNDk3MzI1OQ%3D%3D/original/eb766492-905a-44eb-843c-5ab13fab2322.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="New Listing!
- Sound Views &amp; Central Location! — OBX Deals">
+<meta name="twitter:title" content="Sound Views &amp; Central Location! — OBX Deals">
 <meta name="twitter:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTMyMzkyNTc2MjIwNDk3MzI1OQ%3D%3D/original/eb766492-905a-44eb-843c-5ab13fab2322.png">
 <link rel="icon" href="https://obx.deals/favicon.ico">
 <style>
@@ -58,6 +54,13 @@
     .review-breakdown-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
     .review-breakdown-bar { flex: 1; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
     .review-breakdown-bar div { height: 100%; background: var(--accent); }
+    .review-trajectory { margin-bottom: 1.1rem; }
+    .review-trajectory-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.35rem; }
+    .review-trajectory-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
+    .review-trajectory-row span:first-child { width: 3rem; flex-shrink: 0; }
+    .review-trajectory-row span:last-child { width: 2.4rem; flex-shrink: 0; text-align: right; }
+    .review-tenancy-block { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); }
+    .review-tenancy-block .review-bubble:first-of-type { border-top: none; margin-top: 0.7rem; padding-top: 0; }
     .review-bubble { border-top: 1px solid var(--rule); padding-top: 0.9rem; margin-top: 0.9rem; }
     .review-bubble:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
     .review-header { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
@@ -80,12 +83,10 @@
 <body>
 <div class="wrap">
   <nav class="breadcrumb"><a href="https://obx.deals/">OBX Deals</a> &middot; Property</nav>
-  <h1>New Listing!
- Sound Views &amp; Central Location!</h1>
-  <p class="sub">Kill Devil Hills</p>
-  <img class="hero-img" src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTMyMzkyNTc2MjIwNDk3MzI1OQ%3D%3D/original/eb766492-905a-44eb-843c-5ab13fab2322.png" alt="New Listing!
- Sound Views &amp; Central Location!">
-  <div class="stats"><div class="stat"><div class="num">3</div><div class="lbl">Bedrooms</div></div><div class="stat"><div class="num">5.0</div><div class="lbl">Rating</div></div></div>
+  <h1>Sound Views &amp; Central Location!</h1>
+  <p class="sub">Manteo</p>
+  <img class="hero-img" src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTMyMzkyNTc2MjIwNDk3MzI1OQ%3D%3D/original/eb766492-905a-44eb-843c-5ab13fab2322.png" alt="Sound Views &amp; Central Location!">
+  <div class="stats"><div class="stat"><div class="num">3</div><div class="lbl">Bedrooms</div></div></div>
   
   
   <div class="cta-box primary">
@@ -124,6 +125,8 @@
       if (navigator.doNotTrack === '1') return;
       var pid = el.getAttribute('data-property') || '';
       navigator.sendBeacon('https://track.obx.deals/c', JSON.stringify({
+        event_type: 'click', url: el.href || el.getAttribute('href') || '',
+        page_path: location.pathname,
         property_id: pid, page: el.getAttribute('data-track-page') || 'canonical',
         visitor_id: vid, referrer: document.referrer || ''
       }));
