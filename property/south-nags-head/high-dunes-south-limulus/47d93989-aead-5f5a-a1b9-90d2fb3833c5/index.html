@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oceanview * Close to Beach * Pool * Dog Friendly — OBX Deals</title>
 <meta name="description" content="Oceanview * Close to Beach * Pool * Dog Friendly in South Nags Head, Outer Banks — stable property profile, current listing, and rental history across property managers.">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://obx.deals/property/south-nags-head/high-dunes-south-limulus/47d93989-aead-5f5a-a1b9-90d2fb3833c5/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Oceanview * Close to Beach * Pool * Dog Friendly — OBX Deals">
 <meta property="og:description" content="South Nags Head · 4BR">
 <meta property="og:url" content="https://obx.deals/property/south-nags-head/high-dunes-south-limulus/47d93989-aead-5f5a-a1b9-90d2fb3833c5/">
-<meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1437633863837607747/original/32c428bc-86c2-4b4d-9952-3224c3f7d31a.jpeg">
+<meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1437633863837607747/original/1db4cfdc-a9cd-4372-a1de-460004b0ec43.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Oceanview * Close to Beach * Pool * Dog Friendly — OBX Deals">
-<meta name="twitter:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1437633863837607747/original/32c428bc-86c2-4b4d-9952-3224c3f7d31a.jpeg">
+<meta name="twitter:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1437633863837607747/original/1db4cfdc-a9cd-4372-a1de-460004b0ec43.jpeg">
 <link rel="icon" href="https://obx.deals/favicon.ico">
 <style>
     :root {
@@ -54,6 +54,13 @@
     .review-breakdown-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
     .review-breakdown-bar { flex: 1; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
     .review-breakdown-bar div { height: 100%; background: var(--accent); }
+    .review-trajectory { margin-bottom: 1.1rem; }
+    .review-trajectory-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.35rem; }
+    .review-trajectory-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.15rem; }
+    .review-trajectory-row span:first-child { width: 3rem; flex-shrink: 0; }
+    .review-trajectory-row span:last-child { width: 2.4rem; flex-shrink: 0; text-align: right; }
+    .review-tenancy-block { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); }
+    .review-tenancy-block .review-bubble:first-of-type { border-top: none; margin-top: 0.7rem; padding-top: 0; }
     .review-bubble { border-top: 1px solid var(--rule); padding-top: 0.9rem; margin-top: 0.9rem; }
     .review-bubble:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
     .review-header { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
@@ -78,7 +85,7 @@
   <nav class="breadcrumb"><a href="https://obx.deals/">OBX Deals</a> &middot; Property</nav>
   <h1>Oceanview * Close to Beach * Pool * Dog Friendly</h1>
   <p class="sub">South Nags Head</p>
-  <img class="hero-img" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1437633863837607747/original/32c428bc-86c2-4b4d-9952-3224c3f7d31a.jpeg" alt="Oceanview * Close to Beach * Pool * Dog Friendly">
+  <img class="hero-img" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1437633863837607747/original/1db4cfdc-a9cd-4372-a1de-460004b0ec43.jpeg" alt="Oceanview * Close to Beach * Pool * Dog Friendly">
   <div class="stats"><div class="stat"><div class="num">4</div><div class="lbl">Bedrooms</div></div></div>
   
   
@@ -118,6 +125,8 @@
       if (navigator.doNotTrack === '1') return;
       var pid = el.getAttribute('data-property') || '';
       navigator.sendBeacon('https://track.obx.deals/c', JSON.stringify({
+        event_type: 'click', url: el.href || el.getAttribute('href') || '',
+        page_path: location.pathname,
         property_id: pid, page: el.getAttribute('data-track-page') || 'canonical',
         visitor_id: vid, referrer: document.referrer || ''
       }));
